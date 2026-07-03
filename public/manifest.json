@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "X AI Copilot",
+  "version": "1.0.0",
+  "description": "An AI assistant that understands the X timeline you are viewing and suggests replies, reposts and creators — always with your approval.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "alarms", "declarativeNetRequestWithHostAccess", "sidePanel"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "X AI Copilot"
+  },
+  "side_panel": {
+    "default_path": "src/popup/index.html"
+  },
+  "options_page": "src/options/index.html"
+}
